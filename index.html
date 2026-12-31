@@ -50,7 +50,7 @@ h1{font-weight:700;letter-spacing:-.02em}h2{font-weight:600;font-size:1.6rem;let
 .pl button{margin:0;min-width:5.5em}.pl input{width:110px;accent-color:var(--gold)}footer{padding-bottom:110px}</style>
 <div class="pl"><button type="button" id="pb">▶ Music</button><input type="range" id="vo" min="0" max="100" value="60" aria-label="Volume"></div>
 <script>
-(()=>{const F=["one-single-page.flac","one-single-page.wav"],b=document.getElementById("pb"),v=document.getElementById("vo");
+(()=>{const F=["one%20single%20page.flac","one-single-page.flac"],b=document.getElementById("pb"),v=document.getElementById("vo");
 try{const s=localStorage.getItem("vol");if(s!==null)v.value=s}catch(e){}
 let ctx,gain,el,ready,stopped=false;
 const vol=()=>{const x=(v.value/100)**2;if(gain)gain.gain.value=x;if(el)el.volume=x};
@@ -67,8 +67,7 @@ async function web(){
  b.textContent="No music"}
 /* webszerveren Web Audio (hézagmentes), gépről megnyitva sima audio elem */
 const C=window.AudioContext||window.webkitAudioContext;
-if(C&&location.protocol!=="file:"){ctx=new C();gain=ctx.createGain();gain.connect(ctx.destination);vol();ctx.onstatechange=label;ready=web()}
-else element();
+element(); /* streaming: the music starts without downloading the whole file first */
 function start(){if(ctx)ctx.resume();else el.play().catch(()=>{})}
 b.onclick=()=>{if(playing()){stopped=true;ctx?ctx.suspend():el.pause()}else{stopped=false;start()}};
 /* ha a böngésző tiltja az azonnali hangot, az első kattintás vagy billentyű indítja */
